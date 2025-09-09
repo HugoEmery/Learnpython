@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Python - Certificado de Cibersegurança Google</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            color: #1a2a6c;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #b21f1f;
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fdbb2d;
+        }
+        
+        h3 {
+            color: #1a2a6c;
+            margin: 20px 0 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 30px;
+        }
+        
+        .sidebar {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            height: fit-content;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .sidebar ul {
+            list-style: none;
+        }
+        
+        .sidebar li {
+            margin-bottom: 15px;
+        }
+        
+        .sidebar a {
+            text-decoration: none;
+            color: #1a2a6c;
+            font-weight: 500;
+            display: block;
+            padding: 10px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar a:hover {
+            background: #1a2a6c;
+            color: white;
+        }
+        
+        .main-content {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .comment {
+            color: #75715e;
+        }
+        
+        .function {
+            color: #a6e22e;
+        }
+        
+        .string {
+            color: #e6db74;
+        }
+        
+        .keyword {
+            color: #f92672;
+        }
+        
+        .example {
+            background: #f9f9f9;
+            border-left: 4px solid #fdbb2d;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .operator-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .operator-table th, .operator-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .operator-table th {
+            background: #1a2a6c;
+            color: white;
+        }
+        
+        .operator-table tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                order: 2;
+            }
+            
+            .main-content {
+                order: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Guia de Referência: Conceitos de Python</h1>
+            <p class="subtitle">Certificado de Cibersegurança do Google - Módulo 1</p>
+        </header>
+        
+        <div class="content">
+            <aside class="sidebar">
+                <h2>Índice</h2>
+                <ul>
+                    <li><a href="#comments">Comentários</a></li>
+                    <li><a href="#functions">Funções</a></li>
+                    <li><a href="#conditionals">Declarações Condicionais</a></li>
+                    <li><a href="#loops">Declarações Iterativas (Loops)</a></li>
+                    <li><a href="#operators">Operadores Lógicos</a></li>
+                </ul>
+            </aside>
+            
+            <main class="main-content">
+                <section id="comments" class="section">
+                    <h2>Comentários</h2>
+                    <p>Comentários são notas que os programadores fazem para explicar a intenção por trás do código. Eles são ignorados pelo interpretador Python.</p>
+                    
+                    <div class="code-block">
+                        <span class="comment"># Este é um comentário em Python</span><br>
+                        print("Hello, World!") <span class="comment"># Este comentário explica a função</span>
+                    </div>
+                    
+                    <div class="example">
+                        <h3>Exemplo:</h3>
+                        <div class="code-block">
+                            <span class="comment"># Imprimir nomes de usuário aprovados</span><br>
+                            print("bmoreno", "tshah", "elarson")
+                        </div>
+                        <p>Neste exemplo, o comentário indica que o código seguinte imprime uma lista de usuários aprovados.</p>
+                    </div>
+                </section>
+                
+                <section id="functions" class="section">
+                    <h2>Funções</h2>
+                    <p>Funções são blocos de código reutilizáveis que realizam uma tarefa específica.</p>
+                    
+                    <h3>print()</h3>
+                    <p>Exibe um objeto especificado na tela.</p>
+                    <div class="code-block">
+                        print(<span class="string">"login success"</span>)<br>
+                        <span class="comment"># Output: login success</span><br><br>
+                        print(9 < 7)<br>
+                        <span class="comment"># Output: False (pois 9 não é menor que 7)</span>
+                    </div>
+                    
+                    <h3>type()</h3>
+                    <p>Retorna o tipo de dados do seu input.</p>
+                    <div class="code-block">
+                        print(type(51.1))<br>
+                        <span class="comment"># Output: &lt;class 'float'&gt;</span><br><br>
+                        print(type(True))<br>
+                        <span class="comment"># Output: &lt;class 'bool'&gt;</span>
+                    </div>
+                    
+                    <h3>range()</h3>
+                    <p>Gera uma sequência de números.</p>
+                    <div class="code-block">
+                        range(0, 5, 1)<br>
+                        <span class="comment"># Gera: 0, 1, 2, 3, 4 (o stop é exclusivo)</span><br><br>
+                        range(5)<br>
+                        <span class="comment"># Gera: 0, 1, 2, 3, 4 (start padrão=0, step padrão=1)</span>
+                    </div>
+                </section>
+                
+                <section id="conditionals" class="section">
+                    <h2>Declarações Condicionais</h2>
+                    <p>Declarações condicionais executam blocos de código com base em condições.</p>
+                    
+                    <h3>if</h3>
+                    <p>Inicia uma declaração condicional.</p>
+                    <div class="code-block">
+                        <span class="keyword">if</span> device_id != <span class="string">"la858zn"</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="string">"Dispositivo não autorizado"</span>)
+                    </div>
+                    
+                    <h3>elif</h3>
+                    <p>Avalia uma condição apenas se as condições anteriores forem falsas.</p>
+                    <div class="code-block">
+                        <span class="keyword">if</span> status == 200:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="string">"Sucesso"</span>)<br>
+                        <span class="keyword">elif</span> status == 500:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="string">"Erro interno do servidor"</span>)
+                    </div>
+                    
+                    <h3>else</h3>
+                    <p>Executa um bloco de código se todas as condições anteriores forem falsas.</p>
+                    <div class="code-block">
+                        <span class="keyword">if</span> status == 200:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="string">"Sucesso"</span>)<br>
+                        <span class="keyword">else</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="string">"Erro desconhecido"</span>)
+                    </div>
+                </section>
+                
+                <section id="operators" class="section">
+                    <h2>Operadores Lógicos</h2>
+                    
+                    <table class="operator-table">
+                        <tr>
+                            <th>Operador</th>
+                            <th>Descrição</th>
+                            <th>Exemplo</th>
+                        </tr>
+                        <tr>
+                            <td><strong>and</strong></td>
+                            <td>Exige que ambas as condições sejam verdadeiras</td>
+                            <td>
+                                <div class="code-block">
+                                    <span class="keyword">if</span> username == <span class="string">"bmoreno"</span> <span class="keyword">and</span> login_attempts < 5:<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="string">"Tentativa de login válida"</span>)
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>or</strong></td>
+                            <td>Exige que apenas uma das condições seja verdadeira</td>
+                            <td>
+                                <div class="code-block">
+                                    <span class="keyword">if</span> status == 100 <span class="keyword">or</span> status == 102:<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="string">"Resposta informativa"</span>)
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>not</strong></td>
+                            <td>Nega uma condição</td>
+                            <td>
+                                <div class="code-block">
+                                    <span class="keyword">if</span> <span class="keyword">not</span> account_status == <span class="string">"removed"</span>:<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="string">"Conta ativa"</span>)
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </section>
+                
+                <section id="loops" class="section">
+                    <h2>Declarações Iterativas (Loops)</h2>
+                    <p>Loops executam um bloco de código múltiplas vezes.</p>
+                    
+                    <h3>for</h3>
+                    <p>Itera por uma sequência especificada.</p>
+                    <div class="code-block">
+                        <span class="keyword">for</span> username <span class="keyword">in</span> [<span class="string">"bmoreno"</span>, <span class="string">"tshah"</span>, <span class="string">"elarson"</span>]:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;print(username)<br><br>
+                        <span class="keyword">for</span> i <span class="keyword">in</span> range(10):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;print(i)
+                    </div>
+                    
+                    <h3>while</h3>
+                    <p>Itera enquanto uma condição for verdadeira.</p>
+                    <div class="code-block">
+                        <span class="keyword">while</span> login_attempts < 5:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;print(<span class="string">"Tente fazer login"</span>)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;login_attempts += 1
+                    </div>
+                    
+                    <h3>break</h3>
+                    <p>Interrompe a execução do loop.</p>
+                    <div class="code-block">
+                        <span class="keyword">for</span> i <span class="keyword">in</span> range(10):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span> i == 5:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">break</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;print(i) <span class="comment"># Só imprime 0,1,2,3,4</span>
+                    </div>
+                    
+                    <h3>continue</h3>
+                    <p>Pula a iteração atual e continua com a próxima.</p>
+                    <div class="code-block">
+                        <span class="keyword">for</span> i <span class="keyword">in</span> range(5):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span> i == 2:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">continue</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;print(i) <span class="comment"># Imprime 0,1,3,4 (pula o 2)</span>
+                    </div>
+                </section>
+                
+                <div class="note">
+                    <h3>Notas Finais</h3>
+                    <ul>
+                        <li>Pratique cada conceito com exemplos próprios</li>
+                        <li>Use comentários para documentar seu código</li>
+                        <li>Experimente modificar condições e loops para entender seu comportamento</li>
+                    </ul>
+                    <p>Espero que este guia detalhado ajude em seus estudos! 📚🐍</p>
+                </div>
+            </main>
+        </div>
+        
+        <footer>
+            <p>Guia de Referência: Conceitos de Python do Módulo 1 - Certificado de Cibersegurança do Google</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Highlight current section in sidebar
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.section');
+            const sidebarLinks = document.querySelectorAll('.sidebar a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            sidebarLinks.forEach(link => {
+                link.style.background = 'transparent';
+                link.style.color = '#1a2a6c';
+                
+                if (link.getAttribute('href') === '#' + currentSection) {
+                    link.style.background = '#1a2a6c';
+                    link.style.color = 'white';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

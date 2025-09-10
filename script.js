@@ -1,151 +1,121 @@
-// script.js
-document.addEventListener('DOMContentLoaded', function() {
-    // Elementos da DOM
-    const chaptersList = document.getElementById('chapters-list');
-    const addChapterBtn = document.getElementById('add-chapter-btn');
-    const addChapterModal = document.getElementById('add-chapter-modal');
-    const cancelChapterBtn = document.getElementById('cancel-chapter-btn');
-    const chapterForm = document.getElementById('chapter-form');
-    const progressElement = document.getElementById('progress');
-    
-    // Carregar capítulos do localStorage
-    let chapters = JSON.parse(localStorage.getItem('pythonChapters')) || [];
-    
-    // Inicializar a página
-    renderChapters();
-    updateProgress();
-    
-    // Event Listeners
-    addChapterBtn.addEventListener('click', function() {
-        addChapterModal.style.display = 'flex';
-    });
-    
-    cancelChapterBtn.addEventListener('click', function() {
-        addChapterModal.style.display = 'none';
-        chapterForm.reset();
-    });
-    
-    chapterForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const title = document.getElementById('chapter-title').value;
-        const description = document.getElementById('chapter-description').value;
-        const date = document.getElementById('chapter-date').value;
-        
-        const newChapter = {
-            id: Date.now(), // ID único baseado no timestamp
-            title,
-            description,
-            date,
-            completed: false
-        };
-        
-        chapters.push(newChapter);
-        saveChapters();
-        renderChapters();
-        updateProgress();
-        
-        addChapterModal.style.display = 'none';
-        chapterForm.reset();
-    });
-    
-    // Fechar modal clicando fora dele
-    window.addEventListener('click', function(e) {
-        if (e.target === addChapterModal) {
-            addChapterModal.style.display = 'none';
-        }
-    });
-    
-    // Funções
-    function renderChapters() {
-        if (chapters.length === 0) {
-            chaptersList.innerHTML = `
-                <div class="empty-state">
-                    <p>Nenhum capítulo adicionado ainda.</p>
-                    <p>Comece adicionando seu primeiro capítulo de estudo!</p>
-                </div>
-            `;
-            return;
-        }
-        
-        // Ordenar capítulos por data (mais recente primeiro)
-        chapters.sort((a, b) => new Date(b.date) - new Date(a.date));
-        
-        let chaptersHTML = '';
-        
-        chapters.forEach(chapter => {
-            const formattedDate = formatDate(chapter.date);
-            
-            chaptersHTML += `
-                <div class="chapter-item" data-id="${chapter.id}">
-                    <div class="chapter-info">
-                        <h3>${chapter.title}</h3>
-                        <p>${chapter.description}</p>
-                        <span class="chapter-date">Estudado em: ${formattedDate}</span>
-                    </div>
-                    <div class="chapter-actions">
-                        <button class="chapter-btn btn-study" onclick="studyChapter(${chapter.id})">Estudar</button>
-                        <button class="chapter-btn btn-edit" onclick="editChapter(${chapter.id})">Editar</button>
-                        <button class="chapter-btn btn-delete" onclick="deleteChapter(${chapter.id})">Excluir</button>
-                    </div>
-                </div>
-            `;
-        });
-        
-        chaptersList.innerHTML = chaptersHTML;
-    }
-    
-    function formatDate(dateString) {
-        const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
-        return new Date(dateString).toLocaleDateString('pt-BR', options);
-    }
-    
-    function saveChapters() {
-        localStorage.setItem('pythonChapters', JSON.stringify(chapters));
-    }
-    
-    function updateProgress() {
-        if (chapters.length === 0) {
-            progressElement.textContent = '0';
-            return;
-        }
-        
-        const completedChapters = chapters.filter(chapter => chapter.completed).length;
-        const progressPercentage = Math.round((completedChapters / chapters.length) * 100);
-        
-        progressElement.textContent = progressPercentage;
-    }
-    
-    // Funções globais para os botões
-    window.studyChapter = function(id) {
-        const chapter = chapters.find(ch => ch.id === id);
-        if (chapter) {
-            alert(`Iniciando estudo: ${chapter.title}`);
-            // Aqui você pode redirecionar para a página do capítulo
-            // window.location.href = `capitulo-${id}.html`;
-        }
-    };
-    
-    window.editChapter = function(id) {
-        const chapter = chapters.find(ch => ch.id === id);
-        if (chapter) {
-            document.getElementById('chapter-title').value = chapter.title;
-            document.getElementById('chapter-description').value = chapter.description;
-            document.getElementById('chapter-date').value = chapter.date;
-            
-            // Remover o capítulo antigo
-            chapters = chapters.filter(ch => ch.id !== id);
-            
-            addChapterModal.style.display = 'flex';
-        }
-    };
-    
-    window.deleteChapter = function(id) {
-        if (confirm('Tem certeza que deseja excluir este capítulo?')) {
-            chapters = chapters.filter(ch => ch.id !== id);
-            saveChapters();
-            renderChapters();
-            updateProgress();
-        }
-    };
-});
+:root {
+    --cor-primaria: #0A192F;
+    --cor-secundaria: #64FFDA;
+    --cor-terciaria: #CCD6F6;
+    --cor-hover: #172A45;
+    --cor-destaque: #E6E6FA;
+
+    --fonte-principal: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--cor-primaria);
+    color: var(--cor-terciaria);
+    font-family: var(--fonte-principal);
+}
+
+.cabecalho {
+    padding: 2% 0% 0% 15%;
+}
+
+.cabecalho__menu {
+    display: flex;
+    gap: 80px;
+}
+
+.cabecalho__menu__link {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--cor-secundaria);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.cabecalho__menu__link:hover {
+    color: var(--cor-destaque);
+}
+
+.apresentacao {
+    padding: 5% 15%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 80px;
+}
+
+.apresentacao__conteudo {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.apresentacao__conteudo__titulo {
+    font-size: 2.25rem;
+    font-weight: 600;
+    color: var(--cor-secundaria);
+}
+
+.apresentacao__conteudo__texto {
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.apresentacao__links {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+}
+
+.apresentacao__links__subtitulo {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--cor-terciaria);
+}
+
+.apresentacao__links__navegacao {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    border: 2px solid var(--cor-secundaria);
+    width: 50%;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding: 21.5px 0;
+    text-decoration: none;
+    color: var(--cor-secundaria);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.apresentacao__links__navegacao:hover {
+    background-color: var(--cor-hover);
+    color: var(--cor-destaque);
+}
+
+.apresentacao__links__navegacao img {
+    width: 24px;
+}
+
+.apresentacao__imagem {
+    width: 40%;
+}
+
+.rodape {
+    padding: 24px;
+    color: var(--cor-primaria);
+    background-color: var(--cor-secundaria);
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 400;
+}

@@ -3,65 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Livro de Estudos Python</title>
+    <title>Estudando Python</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="book-container">
-        <div class="book-cover">
-            <div class="cover-content">
-                <h1>Meus Estudos</h1>
-                <h2>Python</h2>
-                <div class="decoration">
-                    <div class="py-logo">🐍</div>
-                </div>
+
+    <header class="cabecalho">
+        <nav class="cabecalho__menu">
+            <a class="cabecalho__menu__link" href="index.html">Home</a>
+            <a class="cabecalho__menu__link" href="#">Capítulos</a>
+            <a class="cabecalho__menu__link" href="#">Exercícios</a>
+            <a class="cabecalho__menu__link" href="#">Links</a>
+        </nav>
+    </header>
+    
+    <main class="apresentacao">
+        <section class="apresentacao__conteudo">
+            <h1 class="apresentacao__conteudo__titulo">
+                Aprenda Python de forma fácil e interativa.
+            </h1>
+            <p class="apresentacao__conteudo__texto">
+                Bem-vindo ao seu espaço de aprendizado de Python. Aqui você encontrará capítulos, exercícios práticos e links úteis para aprofundar seus conhecimentos. Vamos começar a programar?
+            </p>
+            <div class="apresentacao__links">
+                <h2 class="apresentacao__links__subtitulo">Acesse agora:</h2>
+                <a class="apresentacao__links__navegacao" href="#" target="_blank">
+                    <img src="logo-github.png" alt="Logo GitHub">
+                    GitHub
+                </a>
+                <a class="apresentacao__links__navegacao" href="#" target="_blank">
+                    <img src="logo-linkedin.png" alt="Logo LinkedIn">
+                    LinkedIn
+                </a>
             </div>
-        </div>
-        
-        <div class="book-content">
-            <div class="header">
-                <h1>Livro de Estudos Python</h1>
-                <p>Seu progresso: <span id="progress">0</span>% completo</p>
-            </div>
-            
-            <div class="chapters-container">
-                <h2>Capítulos de Estudo</h2>
-                <div id="chapters-list" class="chapters-list">
-                    <!-- Os capítulos serão adicionados dinamicamente via JavaScript -->
-                </div>
-                
-                <button id="add-chapter-btn" class="add-chapter-btn">+ Adicionar Novo Capítulo</button>
-            </div>
-            
-            <div class="add-chapter-modal" id="add-chapter-modal">
-                <div class="modal-content">
-                    <h3>Adicionar Novo Capítulo</h3>
-                    <form id="chapter-form">
-                        <div class="form-group">
-                            <label for="chapter-title">Título do Capítulo:</label>
-                            <input type="text" id="chapter-title" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="chapter-description">Descrição:</label>
-                            <textarea id="chapter-description" rows="3"></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label for="chapter-date">Data de Estudo:</label>
-                            <input type="date" id="chapter-date" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="chapter-file">Arquivo HTML (opcional):</label>
-                            <input type="file" id="chapter-file" accept=".html">
-                        </div>
-                        <div class="form-buttons">
-                            <button type="button" id="cancel-chapter-btn">Cancelar</button>
-                            <button type="submit">Adicionar Capítulo</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
+        </section>
+        <img class="apresentacao__imagem" src="imagem-python.png" alt="Imagem do logo do Python">
+    </main>
+
+    <footer class="rodape">
+        <p>Desenvolvido por você!</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>
